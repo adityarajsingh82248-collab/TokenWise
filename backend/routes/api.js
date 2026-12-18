@@ -1,0 +1,7 @@
+import { Router } from 'express'
+import { calculate, listModels } from '../controllers/costs.js'
+
+export const api = Router()
+api.get('/health', (_req, res) => res.json({ status: 'ok', service: 'TokenWise' }))
+api.get('/models', listModels)
+api.post('/calculate', calculate)
