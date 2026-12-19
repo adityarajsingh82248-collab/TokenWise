@@ -26,7 +26,7 @@ export default function WorkloadCard({ row, index, catalog, onChange, remove, er
       <Field {...fields} field="averageOutputTokens" label="Average output tokens per request" type="number" step="any" placeholder="e.g. 250" hint="Use the average number of billable tokens generated per request, including billable reasoning tokens."/>
       <Field {...fields} field="taskType" label="Task type" options={catalog.taskTypes}/>
       <Field {...fields} field="qualityRequirement" label="Quality requirement" options={catalog.qualityRequirements}/>
-      <Field {...fields} field="repeatedPrefixPercent" label="Repeated input prefix (%)" type="number" max="100" step="any" hint="The percentage of input tokens shared at the beginning of prompts. This describes your workload for future analysis."/>
+      <Field {...fields} field="repeatedPrefixPercent" label="Repeated input prefix (%)" type="number" max="100" step="any" hint="The percentage of input tokens shared at the beginning of prompts. Cache hits also depend on timing and the model’s retention policy."/>
       <Field {...fields} field="batchCompatiblePercent" label="Batch-compatible requests (%)" type="number" max="100" step="any" hint="The share of requests that can wait for asynchronous processing. Current costs use standard pricing."/>
     </div>
   </section>

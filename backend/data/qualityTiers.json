@@ -1,0 +1,766 @@
+[
+  {
+    "modelId": "gpt-6.3-astra",
+    "toolUse": null,
+    "taskQuality": {
+      "Chat": {
+        "tier": "Frontier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "Text Arena",
+            "url": "https://arena.ai/leaderboard/chat/text",
+            "benchmark": "Text Arena overall",
+            "modelVersion": "GPT-6.3 Astra",
+            "verifiedOn": "2026-12-19",
+            "result": "Rank 1, Max effort, human pairwise preference snapshot."
+          }
+        ],
+        "reasoning": "Top-ten preference supports demanding conversational use at the evaluated effort."
+      },
+      "Classification / Extraction": null,
+      "Summarization": null,
+      "Code Generation": null,
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": null
+    }
+  },
+  {
+    "modelId": "gpt-6.2-sol",
+    "toolUse": true,
+    "taskQuality": {
+      "Chat": null,
+      "Classification / Extraction": null,
+      "Summarization": null,
+      "Code Generation": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "Gemini 4 Neon model card",
+            "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+            "benchmark": "Terminal-Bench 4.1",
+            "modelVersion": "GPT-6.2 Sol",
+            "verifiedOn": "2026-12-19",
+            "result": "61.5% cheating-adjusted accuracy in the Neon card comparison."
+          }
+        ],
+        "reasoning": "Performance on scaffolded terminal tasks supports code-oriented workloads; standalone completion may differ."
+      },
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "Gemini 4 Neon model card",
+            "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+            "benchmark": "AutomationBench",
+            "modelVersion": "GPT-6.2 Sol",
+            "verifiedOn": "2026-12-19",
+            "result": "41.3% on multi-application workflows in the model card."
+          }
+        ],
+        "reasoning": "Multi-application evaluation measures tool coordination. Results depend on scaffold and task mix."
+      }
+    }
+  },
+  {
+    "modelId": "gpt-6-luna",
+    "toolUse": true,
+    "taskQuality": {
+      "Chat": null,
+      "Classification / Extraction": null,
+      "Summarization": null,
+      "Code Generation": null,
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": {
+        "tier": null,
+        "confidence": "low",
+        "evidence": [
+          {
+            "source": "GPT-6 Luna release evaluation",
+            "url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+            "benchmark": "AutomationBench",
+            "modelVersion": "GPT-6 Luna",
+            "verifiedOn": "2026-12-19",
+            "result": "At high effort the release reports a 5.4 percentage-point improvement over the predecessor."
+          }
+        ],
+        "reasoning": "Relative improvement alone is insufficient to assign a suitability tier."
+      }
+    }
+  },
+  {
+    "modelId": "claude-opus-4-6",
+    "outputLimit": 128000,
+    "outputLimitSource": "https://platform.claude.com/docs/en/models/overview",
+    "toolUse": null,
+    "taskQuality": {
+      "Chat": {
+        "tier": "Frontier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "Text Arena",
+            "url": "https://arena.ai/leaderboard/chat/text",
+            "benchmark": "Text Arena overall",
+            "modelVersion": "Claude Opus 4.6",
+            "verifiedOn": "2026-12-19",
+            "result": "Rank 9, High effort, human pairwise preference snapshot."
+          }
+        ],
+        "reasoning": "Top-ten preference supports demanding conversational use at the evaluated effort."
+      },
+      "Classification / Extraction": null,
+      "Summarization": null,
+      "Code Generation": null,
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": null
+    }
+  },
+  {
+    "modelId": "claude-sonnet-4-6",
+    "outputLimit": 128000,
+    "outputLimitSource": "https://platform.claude.com/docs/en/models/overview",
+    "toolUse": null,
+    "taskQuality": {
+      "Chat": null,
+      "Classification / Extraction": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "FormBharo evaluation",
+            "url": "https://www.amandalmia.com/assets/papers/Formbharo-final.pdf",
+            "benchmark": "FormBharo EXTRACT",
+            "modelVersion": "Claude Sonnet 4.6",
+            "verifiedOn": "2026-12-19",
+            "result": "93.01% form completion from Scribe v2 transcripts in the simulated caller pipeline."
+          }
+        ],
+        "reasoning": "Direct evidence for field extraction from transcripts. Other schemas and classification labels require evaluation."
+      },
+      "Summarization": {
+        "tier": "Small",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "HHEM-2.3 summarization",
+            "url": "https://github.com/vectara/hallucination-leaderboard",
+            "benchmark": "HHEM-2.3 document summaries",
+            "modelVersion": "claude-sonnet-4-6",
+            "verifiedOn": "2026-12-19",
+            "result": "89.4% factual consistency, 99.9% answer rate."
+          }
+        ],
+        "reasoning": "Evidence supports constrained summaries with review for omissions and unsupported claims."
+      },
+      "Code Generation": null,
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": null
+    }
+  },
+  {
+    "modelId": "claude-haiku-4-5",
+    "outputLimit": 64000,
+    "outputLimitSource": "https://platform.claude.com/docs/en/models/overview",
+    "toolUse": null,
+    "taskQuality": {
+      "Chat": null,
+      "Classification / Extraction": null,
+      "Summarization": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "HHEM-2.3 summarization",
+            "url": "https://github.com/vectara/hallucination-leaderboard",
+            "benchmark": "HHEM-2.3 document summaries",
+            "modelVersion": "claude-haiku-4-5-20251001",
+            "verifiedOn": "2026-12-19",
+            "result": "90.2% factual consistency, 99.5% answer rate."
+          }
+        ],
+        "reasoning": "Factual consistency and response coverage support routine document summaries. Completeness was not scored."
+      },
+      "Code Generation": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "Anthropic release evaluation",
+            "url": "https://www.anthropic.com/news/claude-haiku-4-5",
+            "benchmark": "SWE-bench Verified",
+            "modelVersion": "Claude Haiku 4.5",
+            "verifiedOn": "2026-12-19",
+            "result": "73.3%, full set, 50 trials with bash and edits and a large thinking budget."
+          }
+        ],
+        "reasoning": "Demonstrated repository repair with a simple scaffold supports routine coding."
+      },
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": null
+    }
+  },
+  {
+    "modelId": "claude-opus-5-5",
+    "outputLimit": 128000,
+    "outputLimitSource": "https://platform.claude.com/docs/en/models/overview",
+    "toolUse": true,
+    "taskQuality": {
+      "Chat": {
+        "tier": "Frontier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "Text Arena",
+            "url": "https://arena.ai/leaderboard/chat/text",
+            "benchmark": "Text Arena overall",
+            "modelVersion": "Claude Opus 5.5",
+            "verifiedOn": "2026-12-19",
+            "result": "Rank 8, High effort, human pairwise preference snapshot."
+          }
+        ],
+        "reasoning": "Top-ten preference supports demanding conversational use at the evaluated effort."
+      },
+      "Classification / Extraction": null,
+      "Summarization": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "HHEM-2.3 summarization",
+            "url": "https://github.com/vectara/hallucination-leaderboard",
+            "benchmark": "HHEM-2.3 document summaries",
+            "modelVersion": "claude-opus-5-5",
+            "verifiedOn": "2026-12-19",
+            "result": "90.1% factual consistency, 99.7% answer rate."
+          }
+        ],
+        "reasoning": "Factual consistency and response coverage support routine document summaries. Completeness was not scored."
+      },
+      "Code Generation": {
+        "tier": "Frontier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "Gemini 4 Neon model card",
+            "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+            "benchmark": "Terminal-Bench 4.1",
+            "modelVersion": "Claude Opus 5.5",
+            "verifiedOn": "2026-12-19",
+            "result": "65.8% cheating-adjusted accuracy in the Neon card comparison."
+          }
+        ],
+        "reasoning": "Performance on scaffolded terminal tasks supports code-oriented workloads; standalone completion may differ."
+      },
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "OpenRouter airline evaluation",
+            "url": "https://openrouter.ai/blog/insights/claude-opus-vs-sonnet-vs-haiku/",
+            "benchmark": "τ-bench airline",
+            "modelVersion": "Claude Opus 5.5",
+            "verifiedOn": "2026-12-19",
+            "result": "75.5% on OpenRouter’s multi-turn airline run."
+          }
+        ],
+        "reasoning": "Successful policy-guided tool use in one domain supports routine agent workflows."
+      }
+    }
+  },
+  {
+    "modelId": "claude-sonnet-5-5",
+    "outputLimit": 128000,
+    "outputLimitSource": "https://platform.claude.com/docs/en/models/overview",
+    "toolUse": true,
+    "taskQuality": {
+      "Chat": null,
+      "Classification / Extraction": null,
+      "Summarization": null,
+      "Code Generation": null,
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "OpenRouter airline evaluation",
+            "url": "https://openrouter.ai/blog/insights/claude-opus-vs-sonnet-vs-haiku/",
+            "benchmark": "τ-bench airline",
+            "modelVersion": "Claude Sonnet 5.5",
+            "verifiedOn": "2026-12-19",
+            "result": "78.7% on OpenRouter’s multi-turn airline run."
+          }
+        ],
+        "reasoning": "Successful policy-guided tool use in one domain supports routine agent workflows."
+      }
+    }
+  },
+  {
+    "modelId": "claude-haiku-5-5",
+    "outputLimit": 128000,
+    "outputLimitSource": "https://platform.claude.com/docs/en/models/overview",
+    "toolUse": true,
+    "taskQuality": {
+      "Chat": null,
+      "Classification / Extraction": null,
+      "Summarization": null,
+      "Code Generation": null,
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "OpenRouter airline evaluation",
+            "url": "https://openrouter.ai/blog/insights/claude-opus-vs-sonnet-vs-haiku/",
+            "benchmark": "τ-bench airline",
+            "modelVersion": "Claude Haiku 5.5",
+            "verifiedOn": "2026-12-19",
+            "result": "76% on OpenRouter’s multi-turn airline run."
+          }
+        ],
+        "reasoning": "Successful policy-guided tool use in one domain supports routine agent workflows."
+      }
+    }
+  },
+  {
+    "modelId": "gemini-4-carbon",
+    "outputLimit": 65536,
+    "outputLimitSource": "https://aistudio.google.com/docs/models/gemini-4-carbon",
+    "toolUse": true,
+    "taskQuality": {
+      "Chat": {
+        "tier": "Frontier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "Text Arena",
+            "url": "https://arena.ai/leaderboard/chat/text",
+            "benchmark": "Text Arena overall",
+            "modelVersion": "Gemini 4 Carbon",
+            "verifiedOn": "2026-12-19",
+            "result": "Rank 2, High effort, human pairwise preference snapshot."
+          }
+        ],
+        "reasoning": "Top-ten preference supports demanding conversational use at the evaluated effort."
+      },
+      "Classification / Extraction": null,
+      "Summarization": null,
+      "Code Generation": {
+        "tier": "Frontier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "Gemini 4 Carbon model card",
+            "url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+            "benchmark": "Terminal-Bench 4.0 (AA)",
+            "modelVersion": "Gemini 4 Carbon",
+            "verifiedOn": "2026-12-19",
+            "result": "65.2%, highest of the five listed models."
+          }
+        ],
+        "reasoning": "Leading result within the card’s terminal-task comparison supports complex coding."
+      },
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": {
+        "tier": "Frontier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "Gemini 4 Carbon model card",
+            "url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+            "benchmark": "AutomationBench",
+            "modelVersion": "Gemini 4 Carbon",
+            "verifiedOn": "2026-12-19",
+            "result": "53.9% on multi-application workflows in the model card."
+          }
+        ],
+        "reasoning": "Multi-application evaluation measures tool coordination. Results depend on scaffold and task mix."
+      }
+    }
+  },
+  {
+    "modelId": "gemini-4-neon",
+    "outputLimit": 65536,
+    "outputLimitSource": "https://aistudio.google.com/docs/models/gemini-4-neon",
+    "toolUse": true,
+    "taskQuality": {
+      "Chat": {
+        "tier": "Frontier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "Text Arena",
+            "url": "https://arena.ai/leaderboard/chat/text",
+            "benchmark": "Text Arena overall",
+            "modelVersion": "Gemini 4 Neon",
+            "verifiedOn": "2026-12-19",
+            "result": "Rank 4, xHigh effort, human pairwise preference snapshot."
+          }
+        ],
+        "reasoning": "Top-ten preference supports demanding conversational use at the evaluated effort."
+      },
+      "Classification / Extraction": null,
+      "Summarization": null,
+      "Code Generation": {
+        "tier": "Frontier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "Gemini 4 Neon model card",
+            "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+            "benchmark": "Terminal-Bench 4.1",
+            "modelVersion": "Gemini 4 Neon",
+            "verifiedOn": "2026-12-19",
+            "result": "65.2% cheating-adjusted accuracy in the Neon card comparison."
+          }
+        ],
+        "reasoning": "Performance on scaffolded terminal tasks supports code-oriented workloads; standalone completion may differ."
+      },
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": {
+        "tier": "Frontier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "Gemini 4 Neon model card",
+            "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+            "benchmark": "AutomationBench",
+            "modelVersion": "Gemini 4 Neon",
+            "verifiedOn": "2026-12-19",
+            "result": "56.3% on multi-application workflows in the model card."
+          }
+        ],
+        "reasoning": "Multi-application evaluation measures tool coordination. Results depend on scaffold and task mix."
+      }
+    }
+  },
+  {
+    "modelId": "gemini-2.5-flash-lite",
+    "toolUse": null,
+    "taskQuality": {
+      "Chat": null,
+      "Classification / Extraction": null,
+      "Summarization": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "HHEM-2.3 summarization",
+            "url": "https://github.com/vectara/hallucination-leaderboard",
+            "benchmark": "HHEM-2.3 document summaries",
+            "modelVersion": "gemini-2.5-flash-lite",
+            "verifiedOn": "2026-12-19",
+            "result": "96.7% factual consistency, 99.5% answer rate."
+          }
+        ],
+        "reasoning": "Factual consistency and response coverage support routine document summaries. Completeness was not scored."
+      },
+      "Code Generation": null,
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": null
+    }
+  },
+  {
+    "modelId": "mistral-large-4",
+    "toolUse": null,
+    "taskQuality": {
+      "Chat": null,
+      "Classification / Extraction": null,
+      "Summarization": null,
+      "Code Generation": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "Mistral Large 4 release",
+            "url": "https://mistral.ai/news/mistral-large-4-oss/",
+            "benchmark": "Terminal-Bench 4.0",
+            "modelVersion": "Mistral Large 4",
+            "verifiedOn": "2026-12-19",
+            "result": "Final open release scored 41% in the terminal coding evaluation."
+          }
+        ],
+        "reasoning": "Successful terminal coding supports routine engineering work."
+      },
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": null
+    }
+  },
+  {
+    "modelId": "mistral-small-4",
+    "toolUse": null,
+    "taskQuality": {
+      "Chat": null,
+      "Classification / Extraction": null,
+      "Summarization": {
+        "tier": "Small",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "HHEM-2.3 summarization",
+            "url": "https://github.com/vectara/hallucination-leaderboard",
+            "benchmark": "HHEM-2.3 document summaries",
+            "modelVersion": "mistral-small-2603",
+            "verifiedOn": "2026-12-19",
+            "result": "90.5% factual consistency, 85.8% answer rate."
+          }
+        ],
+        "reasoning": "Evidence supports constrained summaries with review for omissions and unsupported claims."
+      },
+      "Code Generation": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "Mistral Small 4 release card",
+            "url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
+            "benchmark": "LiveCodeBench",
+            "modelVersion": "Mistral Small 4",
+            "verifiedOn": "2026-12-19",
+            "result": "Reasoning model exceeded GPT OSS 120B in the release comparison."
+          }
+        ],
+        "reasoning": "Direct programming evaluation supports routine code generation. The benchmark revision is unspecified."
+      },
+      "RAG / Q&A": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "Mistral Small 4 release card",
+            "url": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
+            "benchmark": "AA Long Context Reasoning",
+            "modelVersion": "Mistral Small 4",
+            "verifiedOn": "2026-12-19",
+            "result": "Score 0.72 with reasoning enabled."
+          }
+        ],
+        "reasoning": "Answering questions over long supplied material supports the answer-generation stage of RAG."
+      },
+      "Agentic / Multi-step": null
+    }
+  },
+  {
+    "modelId": "ministral-3-3b",
+    "toolUse": null,
+    "taskQuality": {
+      "Chat": null,
+      "Classification / Extraction": null,
+      "Summarization": {
+        "tier": null,
+        "confidence": "low",
+        "evidence": [
+          {
+            "source": "HHEM-2.3 summarization",
+            "url": "https://github.com/vectara/hallucination-leaderboard",
+            "benchmark": "HHEM-2.3 document summaries",
+            "modelVersion": "ministral-3-3b-2512",
+            "verifiedOn": "2026-12-19",
+            "result": "75.8% factual consistency, 74.3% answer rate."
+          }
+        ],
+        "reasoning": "Frequent abstention and unsupported statements preclude eligibility."
+      },
+      "Code Generation": null,
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": null
+    }
+  },
+  {
+    "modelId": "deepseek-flash",
+    "outputLimit": 384000,
+    "outputLimitSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "toolUse": null,
+    "taskQuality": {
+      "Chat": null,
+      "Classification / Extraction": null,
+      "Summarization": null,
+      "Code Generation": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "DeepSeek V4.1 Flash release card",
+            "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+            "benchmark": "Terminal-Bench 4.1",
+            "modelVersion": "DeepSeek-V4.1-Flash-1214",
+            "verifiedOn": "2026-12-19",
+            "result": "61.1 on the December checkpoint in the release harness."
+          }
+        ],
+        "reasoning": "Terminal coding results apply to the 1214 update of the Flash alias."
+      },
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": null
+    }
+  },
+  {
+    "modelId": "deepseek-v4-pro",
+    "outputLimit": 384000,
+    "outputLimitSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "toolUse": true,
+    "taskQuality": {
+      "Chat": null,
+      "Classification / Extraction": null,
+      "Summarization": null,
+      "Code Generation": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "DeepSeek V4 Pro release card",
+            "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
+            "benchmark": "DeepSWE",
+            "modelVersion": "DeepSeek-V4-Pro-0813",
+            "verifiedOn": "2026-12-19",
+            "result": "62.7 on repository-level software engineering tasks."
+          }
+        ],
+        "reasoning": "Repository changes under test support routine code generation."
+      },
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "DeepSeek V4 Pro release card",
+            "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
+            "benchmark": "Toolathlon-Verified",
+            "modelVersion": "DeepSeek-V4-Pro-0813",
+            "verifiedOn": "2026-12-19",
+            "result": "74.1 on multi-tool tasks."
+          }
+        ],
+        "reasoning": "Successful coordinated tool calls support multi-step workflows."
+      }
+    }
+  },
+  {
+    "modelId": "openai/gpt-oss-120b",
+    "toolUse": true,
+    "taskQuality": {
+      "Chat": null,
+      "Classification / Extraction": null,
+      "Summarization": {
+        "tier": "Small",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "HHEM-2.3 summarization",
+            "url": "https://github.com/vectara/hallucination-leaderboard",
+            "benchmark": "HHEM-2.3 document summaries",
+            "modelVersion": "openai/gpt-oss-120b",
+            "verifiedOn": "2026-12-19",
+            "result": "85.8% factual consistency, 99.9% answer rate."
+          }
+        ],
+        "reasoning": "Evidence supports constrained summaries with review for omissions and unsupported claims."
+      },
+      "Code Generation": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "GPT OSS model card, Table 3",
+            "url": "https://cdn.openai.com/pdf/419b6906-9da6-406c-a19d-1bb078ac7637/oai_gpt-oss_model_card.pdf",
+            "benchmark": "SWE-bench Verified",
+            "modelVersion": "GPT OSS 120B",
+            "verifiedOn": "2026-12-19",
+            "result": "62.4% at high reasoning effort."
+          }
+        ],
+        "reasoning": "Repository repairs provide direct evidence for code changes with tests."
+      },
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "GPT OSS model card, Table 3",
+            "url": "https://cdn.openai.com/pdf/419b6906-9da6-406c-a19d-1bb078ac7637/oai_gpt-oss_model_card.pdf",
+            "benchmark": "τ-bench retail",
+            "modelVersion": "GPT OSS 120B",
+            "verifiedOn": "2026-12-19",
+            "result": "67.8% at high reasoning effort."
+          }
+        ],
+        "reasoning": "Retail workflows show repeated successful tool use."
+      }
+    }
+  },
+  {
+    "modelId": "openai/gpt-oss-20b",
+    "toolUse": true,
+    "taskQuality": {
+      "Chat": null,
+      "Classification / Extraction": null,
+      "Summarization": null,
+      "Code Generation": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "GPT OSS model card, Table 3",
+            "url": "https://cdn.openai.com/pdf/419b6906-9da6-406c-a19d-1bb078ac7637/oai_gpt-oss_model_card.pdf",
+            "benchmark": "SWE-bench Verified",
+            "modelVersion": "GPT OSS 20B",
+            "verifiedOn": "2026-12-19",
+            "result": "60.7% at high reasoning effort."
+          }
+        ],
+        "reasoning": "Repository repairs provide direct evidence for code changes with tests."
+      },
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": {
+        "tier": "Small",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "GPT OSS model card, Table 3",
+            "url": "https://cdn.openai.com/pdf/419b6906-9da6-406c-a19d-1bb078ac7637/oai_gpt-oss_model_card.pdf",
+            "benchmark": "τ-bench retail",
+            "modelVersion": "GPT OSS 20B",
+            "verifiedOn": "2026-12-19",
+            "result": "54.8% at high reasoning effort."
+          }
+        ],
+        "reasoning": "Mixed retail results support simpler, supervised tool workflows."
+      }
+    }
+  },
+  {
+    "modelId": "qwen/qwen3.8-27b",
+    "toolUse": null,
+    "taskQuality": {
+      "Chat": null,
+      "Classification / Extraction": null,
+      "Summarization": null,
+      "Code Generation": {
+        "tier": "Mid-tier",
+        "confidence": "medium",
+        "evidence": [
+          {
+            "source": "Groq hosted model card",
+            "url": "https://console.groq.com/docs/model/qwen/qwen3.8-27b",
+            "benchmark": "LiveCodeBench v6",
+            "modelVersion": "Qwen 3.8 27B",
+            "verifiedOn": "2026-12-19",
+            "result": "90.3% on coding problems."
+          }
+        ],
+        "reasoning": "Direct algorithmic coding evidence supports routine implementation. Broader engineering requirements need testing."
+      },
+      "RAG / Q&A": null,
+      "Agentic / Multi-step": null
+    }
+  }
+]

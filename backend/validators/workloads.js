@@ -8,7 +8,7 @@ const count = z.number().int('Enter a whole number.').nonnegative('Enter zero or
 const average = z.number().min(0, 'Enter zero or more.').max(Number.MAX_SAFE_INTEGER)
 const percent = z.number().min(0, 'Use a percentage from 0 to 100.').max(100, 'Use a percentage from 0 to 100.')
 
-export const workloadsSchema = z.array(z.strictObject({
+export const workloadSchema = z.strictObject({
   name: z.string().trim().min(1, 'Enter a workload name.').max(100),
   provider: z.string().min(1, 'Select a provider.'),
   modelId: z.string().min(1, 'Select a model.'),
@@ -19,4 +19,5 @@ export const workloadsSchema = z.array(z.strictObject({
   qualityRequirement: z.enum(qualityRequirements),
   repeatedPrefixPercent: percent,
   batchCompatiblePercent: percent,
-})).min(1, 'Add at least one workload.').max(maxWorkloads)
+})
+export const workloadsSchema = z.array(workloadSchema).min(1, 'Add at least one workload.').max(maxWorkloads)

@@ -2,7 +2,7 @@
 
 Verified on **2026-12-19** in the project timezone, Asia/Kolkata. This snapshot covers 20 models from six providers. All monetary rates below use **USD per million billable text tokens**, except the explicitly identified hourly storage fee. A dash means unavailable or unverified. Zero is a verified numeric value. “0 extra” means a zero write surcharge on top of ordinary input charges.
 
-## Calculator assumptions
+## Baseline calculator assumptions
 
 - Estimates use paid, uncached standard inference. Each submitted average represents requests within one price band. Split a mix of short and long requests into separate workloads so the calculator can apply both rates.
 - The server selects a band per workload using average input length. An exact threshold uses the lower band. Output volume does not select the price band. The calculator charges input and output separately and sums unrounded costs.
@@ -83,6 +83,25 @@ Production GPT OSS rates are for inference hosted by Groq. Confirmed cache hits 
 
 Groq also lists a 27B Qwen preview with published token rates. Its size places it between the two GPT OSS entries. Its availability can change during preview. Cache and batch eligibility for this model remain unverified. [Qwen 3.8 27B model card](https://console.groq.com/docs/model/qwen/qwen3.8-27b)
 
+## Coverage of the standalone estimators
+
+| Provider | Models with a prefix-cache estimate | Models with a batch estimate |
+| --- | --- | --- |
+| OpenAI | GPT-6.3 Astra, GPT-6.2 Sol, GPT-6 Luna | Same three |
+| Anthropic | Opus 4.6, Sonnet 4.6, Haiku 4.5, Opus 5.5, Sonnet 5.5, Haiku 5.5 | Same six |
+| Google Gemini | 4 Carbon, 4 Neon, 2.5 Flash-Lite (implicit) | Same three |
+| Mistral | None. Large 4 lacks verified write charges. The other two lack cache rates. | Large 4, Small 4, Ministral 3 (3B) |
+| DeepSeek | None. Minimum prefix and write charges remain unverified. | None |
+| Groq | None. Model-specific floors are unverified for GPT OSS and preview cache rates are unavailable. | GPT OSS 120B and 20B |
+
+The 2026-12-19 snapshot stores Gemini’s recomputed suffix, scheduled write-price change and Flash-Lite hourly storage tariff as numeric or date fields. Implicit caching carries no separate storage fee. The separate Flash-Lite explicit-storage estimate requires aggregate token-hours. [Google caching guide](https://aistudio.google.com/docs/caching) · [Google pricing](https://aistudio.google.com/docs/pricing#gemini-2.5-flash-lite)
+
+Batch submission metadata covers the 24-hour OpenAI window and Groq’s 24–168-hour range. The Groq GPT OSS text models use the batch file endpoint value `/v1/chat/completions`. Other provider restrictions remain attached to their catalog entries. [OpenAI Batch guide](https://developers.openai.com/api/docs/guides/batch) · [Groq Batch guide](https://console.groq.com/docs/batch)
+
 ## Maintaining the snapshot
+
+The master optimizer reads combined cache-write rates separately from the batch cache-read price. OpenAI publishes short- and long-context batch write prices for both 30-minute and 12-hour retention. Anthropic documents the batch multiplier on cache writes, including both retention policies. The catalog stores the resulting rates per model and context band. [OpenAI batch pricing table](https://developers.openai.com/api/docs/pricing.md) · [Anthropic prompt caching and batch pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+
+Gemini 2.5 Flash-Lite uses its published batch cache-read rate and zero additional implicit write surcharge. A missed prefix still pays batch input pricing. Gemini 4 combined pricing remains disabled in this snapshot. [Google caching guide](https://aistudio.google.com/docs/caching) · [Google batch guide](https://aistudio.google.com/docs/batch-api)
 
 Recheck standard rates, eligibility, currency and model availability against the linked provider pages. Review cache writes by duration, batch/cache interactions and threshold boundaries independently. Preserve IDs referenced by existing drafts. Mark unverified standard rates null to block affected calculations. Update the verification date, matching documentation and local fixture tests when a rule changes. Restart the API to load and validate the new snapshot.

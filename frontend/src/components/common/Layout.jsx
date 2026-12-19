@@ -29,7 +29,8 @@ export function Footer() {
 export function RoutePosition() {
   const { pathname, hash, key } = useLocation()
   useEffect(() => {
-    document.title = (pathname === '/calculator' ? 'Workload Calculator' : 'LLM Cost Optimizer') + ' · TokenWise'
+    const titles = { '/calculator': 'Workload Calculator', '/results': 'Savings Report' }
+    document.title = (titles[pathname] || 'LLM Cost Optimizer') + ' · TokenWise'
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
     else window.scrollTo(0, 0)
   }, [pathname, hash, key])

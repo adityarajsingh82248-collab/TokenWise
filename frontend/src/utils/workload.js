@@ -42,6 +42,23 @@ export function workloadErrors(rows, catalog) {
   return errors
 }
 
+export function optimizationErrors(rows, catalog) {
+  const errors = workloadErrors(rows, catalog)
+  const limits = catalog.optimizationLimits
+  if (!limits) return { ...errors, workloads: 'Optimization is unavailable on this API. Check the configured backend and refresh.' }
+  if (rows.length > limits.workloads) errors.workloads = 'Optimize up to ' + limits.workloads + ' workloads at once.'
+  rows.forEach((row, i) => {
+    for (const field of ['monthlyRequests', 'averageInputTokens', 'averageOutputTokens']) {
+      const max = field === 'monthlyRequests' ? limits.monthlyRequests : limits.averageTokens
+      if (Number(row[field]) > max) errors[i + '.' + field] = 'Enter ' + count(max) + ' or fewer.'
+    }
+  })
+  return errors
+}
+
+export const count = value => new Intl.NumberFormat('en-US', { maximumSignificantDigits: 15 }).format(value)
+export const percentage = value => value > 0 && value < 0.01 ? '< 0.01%' : count(Number(value.toFixed(2))) + '%'
+
 export function dollars(value) {
   if (value > 0 && value < 0.000001) return '< $0.000001'
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: value > 0 && value < 0.01 ? 6 : 2 }).format(value)

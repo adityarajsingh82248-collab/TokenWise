@@ -3,7 +3,7 @@ import { ArrowRight, Boxes, CalendarClock, ChartColumn, ChevronDown, ClipboardLi
 const steps = [
   [ClipboardList, 'Describe your AI workload', 'Add your models, monthly requests and average token counts.'],
   [ChartColumn, 'Analyse your expenditure', 'See monthly and annual costs at verified provider rates.'],
-  [ScanSearch, 'Discover potential savings', 'Explore the techniques below. Personalized savings reports are coming soon.'],
+  [ScanSearch, 'Discover potential savings', 'Review eligible savings and compare the selected plan with alternative model strategies.'],
 ]
 const techniques = [
   [Cpu, 'Model optimization', 'Match model capability to the difficulty of a task. Smaller models can be a better fit for routine requests.'],
@@ -15,7 +15,7 @@ const techniques = [
 const faqs = [
   ['How does TokenWise work?', 'Describe one or more workloads. TokenWise multiplies your monthly token volume by verified model rates and shows the input and output costs for each workload.'],
   ['How accurate are the calculations?', 'The estimate depends on your usage averages and the published pricing tier shown for each model. Taxes, tools, cache discounts and negotiated rates can change your invoice. Annual figures assume twelve identical months.'],
-  ['Is my data stored?', 'Your draft is saved in this browser’s local storage. Calculating sends the workload details to the API for processing in memory. The application has no server-side workload database. Clear this site’s browser data to erase the draft.'],
+  ['Is my data stored?', 'Your browser saves your workload draft locally and keeps the latest report in this tab’s session storage. The API processes requests in memory. Editing the draft invalidates the report. Clear this site’s browser data to erase both.'],
   ['Do I need an API key?', 'No. The calculator uses a locally maintained pricing catalog and makes no requests to model providers.'],
   ['Is TokenWise free?', 'Yes. The manual workload calculator is free to use and requires no account.'],
 ]

@@ -5,14 +5,19 @@ const price = z.number().nonnegative()
 const rate = price.nullable()
 const tokens = z.int().positive()
 const conditions = z.array(label)
+const writeRates = z.array(z.strictObject({ ttlMinutes: tokens, pricePerMillion: price }))
 const standardPrices = { inputPricePerMillion: rate, outputPricePerMillion: rate }
 
 const caching = z.strictObject({
   supported: z.boolean().nullable(),
   readPricePerMillion: rate,
-  writeRates: z.array(z.strictObject({ ttlMinutes: tokens, pricePerMillion: price })),
+  writeRates,
   writeSurchargePerMillion: rate,
   minimumTokens: tokens.nullable(),
+  recomputedSuffixTokens: tokens.optional(),
+  blockTokens: tokens.optional(),
+  explicitStoragePerMillionTokenHours: price.optional(),
+  writePricingChangesOn: z.iso.date().optional(),
   conditions,
 }).superRefine((cache, ctx) => {
   if (cache.supported === true && cache.readPricePerMillion === null) {
@@ -31,13 +36,16 @@ const batch = z.strictObject({
   ...standardPrices,
   combinesWithCaching: z.boolean().nullable(),
   cachedInputPricePerMillion: rate,
+  cacheWriteRates: writeRates.optional(),
+  cacheWriteSurchargePerMillion: price.optional(),
   conditions,
 }).superRefine((value, ctx) => {
   const prices = [value.inputPricePerMillion, value.outputPricePerMillion]
   if (value.supported === true ? prices.includes(null) : prices.some(p => p !== null)) {
     ctx.addIssue({ code: 'custom', message: 'Batch support must agree with both batch prices.' })
   }
-  if (value.cachedInputPricePerMillion !== null && value.combinesWithCaching !== true) {
+  if ((value.cachedInputPricePerMillion !== null || value.cacheWriteRates || value.cacheWriteSurchargePerMillion !== undefined)
+      && value.combinesWithCaching !== true) {
     ctx.addIssue({ code: 'custom', message: 'Combined batch/cache prices require verified stacking.' })
   }
 })
@@ -46,6 +54,9 @@ const priceBand = { ...standardPrices, caching, batch }
 const model = z.strictObject({
   id: label, provider: label, name: label, tier: label, currency: z.literal('USD'),
   ...priceBand,
+  batchSubmission: z.strictObject({
+    minWindowHours: tokens, maxWindowHours: tokens, textEndpoints: z.array(label).min(1).optional(),
+  }).refine(rule => rule.minWindowHours <= rule.maxWindowHours, 'Invalid batch completion window.').optional(),
   pricingRules: z.array(z.strictObject({ aboveInputTokens: tokens, ...priceBand })),
   contextWindow: z.strictObject({
     published: label, combinedTokens: tokens.nullable(), maxInputTokens: tokens.nullable(), maxOutputTokens: tokens.nullable(),

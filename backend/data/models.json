@@ -1,6 +1,10 @@
 [
   {
     "id": "gpt-6.3-astra",
+    "batchSubmission": {
+      "minWindowHours": 24,
+      "maxWindowHours": 24
+    },
     "provider": "OpenAI",
     "name": "GPT-6.3 Astra",
     "tier": "Flagship",
@@ -39,6 +43,16 @@
           "cachedInputPricePerMillion": 0.4,
           "conditions": [
             "Eligible asynchronous Batch API endpoints. Completion window is 24 hours. Use the published batch cache rate for hits."
+          ],
+          "cacheWriteRates": [
+            {
+              "ttlMinutes": 30,
+              "pricePerMillion": 10
+            },
+            {
+              "ttlMinutes": 720,
+              "pricePerMillion": 20
+            }
           ]
         }
       }
@@ -77,6 +91,16 @@
       "cachedInputPricePerMillion": 0.2,
       "conditions": [
         "Eligible asynchronous Batch API endpoints. Completion window is 24 hours. Use the published batch cache rate for hits."
+      ],
+      "cacheWriteRates": [
+        {
+          "ttlMinutes": 30,
+          "pricePerMillion": 5
+        },
+        {
+          "ttlMinutes": 720,
+          "pricePerMillion": 10
+        }
       ]
     },
     "contextWindow": {
@@ -88,6 +112,10 @@
   },
   {
     "id": "gpt-6.2-sol",
+    "batchSubmission": {
+      "minWindowHours": 24,
+      "maxWindowHours": 24
+    },
     "provider": "OpenAI",
     "name": "GPT-6.2 Sol",
     "tier": "Mid-tier",
@@ -126,6 +154,16 @@
           "cachedInputPricePerMillion": 0.1,
           "conditions": [
             "Eligible asynchronous Batch API endpoints. Completion window is 24 hours. Use the published batch cache rate for hits."
+          ],
+          "cacheWriteRates": [
+            {
+              "ttlMinutes": 30,
+              "pricePerMillion": 2.5
+            },
+            {
+              "ttlMinutes": 720,
+              "pricePerMillion": 5
+            }
           ]
         }
       }
@@ -164,6 +202,16 @@
       "cachedInputPricePerMillion": 0.05,
       "conditions": [
         "Eligible asynchronous Batch API endpoints. Completion window is 24 hours. Use the published batch cache rate for hits."
+      ],
+      "cacheWriteRates": [
+        {
+          "ttlMinutes": 30,
+          "pricePerMillion": 1.25
+        },
+        {
+          "ttlMinutes": 720,
+          "pricePerMillion": 2.5
+        }
       ]
     },
     "contextWindow": {
@@ -175,6 +223,10 @@
   },
   {
     "id": "gpt-6-luna",
+    "batchSubmission": {
+      "minWindowHours": 24,
+      "maxWindowHours": 24
+    },
     "provider": "OpenAI",
     "name": "GPT-6 Luna",
     "tier": "Small",
@@ -213,6 +265,16 @@
           "cachedInputPricePerMillion": 0.01,
           "conditions": [
             "Eligible asynchronous Batch API endpoints. Completion window is 24 hours. Use the published batch cache rate for hits."
+          ],
+          "cacheWriteRates": [
+            {
+              "ttlMinutes": 30,
+              "pricePerMillion": 0.125
+            },
+            {
+              "ttlMinutes": 720,
+              "pricePerMillion": 0.25
+            }
           ]
         }
       }
@@ -251,6 +313,16 @@
       "cachedInputPricePerMillion": 0.005,
       "conditions": [
         "Eligible asynchronous Batch API endpoints. Completion window is 24 hours. Use the published batch cache rate for hits."
+      ],
+      "cacheWriteRates": [
+        {
+          "ttlMinutes": 30,
+          "pricePerMillion": 0.0625
+        },
+        {
+          "ttlMinutes": 720,
+          "pricePerMillion": 0.125
+        }
       ]
     },
     "contextWindow": {
@@ -302,6 +374,16 @@
       "cachedInputPricePerMillion": 0.25,
       "conditions": [
         "Message Batches API. The batch multiplier also applies to eligible cache reads and writes."
+      ],
+      "cacheWriteRates": [
+        {
+          "ttlMinutes": 5,
+          "pricePerMillion": 3.125
+        },
+        {
+          "ttlMinutes": 60,
+          "pricePerMillion": 5
+        }
       ]
     },
     "contextWindow": {
@@ -353,6 +435,16 @@
       "cachedInputPricePerMillion": 0.15,
       "conditions": [
         "Message Batches API. The batch multiplier also applies to eligible cache reads and writes."
+      ],
+      "cacheWriteRates": [
+        {
+          "ttlMinutes": 5,
+          "pricePerMillion": 1.875
+        },
+        {
+          "ttlMinutes": 60,
+          "pricePerMillion": 3
+        }
       ]
     },
     "contextWindow": {
@@ -404,6 +496,16 @@
       "cachedInputPricePerMillion": 0.05,
       "conditions": [
         "Message Batches API. The batch multiplier also applies to eligible cache reads and writes."
+      ],
+      "cacheWriteRates": [
+        {
+          "ttlMinutes": 5,
+          "pricePerMillion": 0.625
+        },
+        {
+          "ttlMinutes": 60,
+          "pricePerMillion": 1
+        }
       ]
     },
     "contextWindow": {
@@ -455,6 +557,16 @@
       "cachedInputPricePerMillion": 0.1,
       "conditions": [
         "Message Batches API. The batch multiplier also applies to eligible cache reads and writes."
+      ],
+      "cacheWriteRates": [
+        {
+          "ttlMinutes": 5,
+          "pricePerMillion": 2.5
+        },
+        {
+          "ttlMinutes": 60,
+          "pricePerMillion": 4
+        }
       ]
     },
     "contextWindow": {
@@ -506,6 +618,16 @@
       "cachedInputPricePerMillion": 0.05,
       "conditions": [
         "Message Batches API. The batch multiplier also applies to eligible cache reads and writes."
+      ],
+      "cacheWriteRates": [
+        {
+          "ttlMinutes": 5,
+          "pricePerMillion": 1.25
+        },
+        {
+          "ttlMinutes": 60,
+          "pricePerMillion": 2
+        }
       ]
     },
     "contextWindow": {
@@ -555,6 +677,16 @@
           "cachedInputPricePerMillion": 0.025,
           "conditions": [
             "Message Batches API. The batch multiplier also applies to eligible cache reads and writes."
+          ],
+          "cacheWriteRates": [
+            {
+              "ttlMinutes": 5,
+              "pricePerMillion": 0.3125
+            },
+            {
+              "ttlMinutes": 60,
+              "pricePerMillion": 0.5
+            }
           ]
         }
       }
@@ -592,6 +724,16 @@
       "cachedInputPricePerMillion": 0.005,
       "conditions": [
         "Message Batches API. The batch multiplier also applies to eligible cache reads and writes."
+      ],
+      "cacheWriteRates": [
+        {
+          "ttlMinutes": 5,
+          "pricePerMillion": 0.0625
+        },
+        {
+          "ttlMinutes": 60,
+          "pricePerMillion": 0.1
+        }
       ]
     },
     "contextWindow": {
@@ -623,6 +765,8 @@
       "writeRates": [],
       "writeSurchargePerMillion": 0,
       "minimumTokens": 4096,
+      "recomputedSuffixTokens": 2050,
+      "writePricingChangesOn": "2027-01-12",
       "conditions": [
         "Implicit cache retention is best effort, up to 24 hours in memory.",
         "Implicit only. At least 2,050 trailing tokens are recomputed. Reverify write pricing for use from 2027-01-12."
@@ -668,6 +812,8 @@
       "writeRates": [],
       "writeSurchargePerMillion": 0,
       "minimumTokens": 4096,
+      "recomputedSuffixTokens": 2050,
+      "writePricingChangesOn": "2027-01-12",
       "conditions": [
         "Implicit cache retention is best effort, up to 24 hours in memory.",
         "Implicit only. At least 2,050 trailing tokens are recomputed. Reverify write pricing for use from 2027-01-12."
@@ -713,6 +859,7 @@
       "writeRates": [],
       "writeSurchargePerMillion": 0,
       "minimumTokens": 2048,
+      "explicitStoragePerMillionTokenHours": 1,
       "conditions": [
         "Implicit cache retention is best effort, up to 24 hours in memory.",
         "Explicit cache storage on generateContent is $1 per million tokens per hour; custom TTL."
@@ -726,7 +873,8 @@
       "cachedInputPricePerMillion": 0.01,
       "conditions": [
         "Eligible Batch generateContent requests, 24-hour target. Cached input has its own published batch rate."
-      ]
+      ],
+      "cacheWriteSurchargePerMillion": 0
     },
     "contextWindow": {
       "published": "1,048,576 input",
@@ -757,6 +905,7 @@
       "writeRates": [],
       "writeSurchargePerMillion": null,
       "minimumTokens": 64,
+      "blockTokens": 64,
       "conditions": [
         "Matching shared prefix in blocks of 64 tokens. A stable prompt_cache_key can improve reuse. TTL and write charges unverified."
       ]
@@ -966,6 +1115,13 @@
   },
   {
     "id": "openai/gpt-oss-120b",
+    "batchSubmission": {
+      "minWindowHours": 24,
+      "maxWindowHours": 168,
+      "textEndpoints": [
+        "/v1/chat/completions"
+      ]
+    },
     "provider": "Groq",
     "name": "GPT OSS 120B",
     "tier": "Flagship",
@@ -1008,6 +1164,13 @@
   },
   {
     "id": "openai/gpt-oss-20b",
+    "batchSubmission": {
+      "minWindowHours": 24,
+      "maxWindowHours": 168,
+      "textEndpoints": [
+        "/v1/chat/completions"
+      ]
+    },
     "provider": "Groq",
     "name": "GPT OSS 20B",
     "tier": "Small",

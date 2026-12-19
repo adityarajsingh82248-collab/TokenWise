@@ -11,6 +11,6 @@ export default function Results({ result, edit }) {
         <td>{dollars(w.inputCost)}</td><td>{dollars(w.outputCost)}</td><td>{dollars(w.monthlyCost)}</td></tr>)}</tbody>
       <tfoot><tr><th scope="row" colSpan="2">Combined expenditure</th><td>{dollars(result.inputCost)}</td><td>{dollars(result.outputCost)}</td><td>{dollars(result.monthlyCost)}</td></tr></tfoot>
     </table></div>
-    <div className="result-end"><button className="button secondary" onClick={edit}><ArrowLeft size={16}/>Edit workloads</button><p className="muted">Personalized savings analysis is coming soon.</p></div>
+    <div className="result-end"><button className="button secondary" onClick={edit}><ArrowLeft size={16}/>Edit workloads</button></div>
   </section>
 }

@@ -1,9 +1,9 @@
-import { Check, LockKeyhole } from 'lucide-react'
+import { Check } from 'lucide-react'
 
-export default function Progress({ reviewing }) {
+export default function Progress({ step = 0 }) {
   return <ol className="progress" aria-label="Calculation progress">{['Describe Workload', 'Review Details', 'View Savings'].map((label, i) =>
-    <li key={label} className={i <= Number(reviewing) ? 'reached' : ''} aria-current={i === Number(reviewing) ? 'step' : undefined}>
-      <span className="progress-dot">{i === 0 && reviewing ? <Check size={14}/> : i + 1}</span>
-      <span>{label}{i === 2 && <small><LockKeyhole size={10}/> Coming soon</small>}</span>
+    <li key={label} className={i <= step ? 'reached' : ''} aria-current={i === step ? 'step' : undefined}>
+      <span className="progress-dot">{i < step ? <Check size={14}/> : i + 1}</span>
+      <span>{label}</span>
     </li>)}</ol>
 }
